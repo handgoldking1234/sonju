@@ -183,10 +183,10 @@ elder:()=>`<h2>순자 어르신,<br><em>무엇을 도와드릴까요?</em></h2>
 sonju:()=>{const d=new Date(),days=['일','월','화','수','목','금','토'];
  const wk=[...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()-d.getDay()+i);return `<div class="${i===d.getDay()?'on':''}"><small>${days[i]}</small>${x.getDate()}</div>`}).join('');
  const mine=REQ.filter(r=>S.acc.includes(r.id)&&!S.done.includes(r.id)),openR=REQ.filter(r=>!S.acc.includes(r.id));
- const seg=`<div class="tabs" role="tablist">${[['today','오늘'],['req','요청 '+openR.length],['trip','여행'],['wallet','지갑']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}</div>`;
+ const seg=`<div class="tabs" role="tablist">${[['today','오늘'],['req','손주콜 '+openR.length],['trip','여행'],['wallet','지갑']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}</div>`;
  if(S.tab==='req'){const fl=openR.filter(r=>S.filter==='all'||r.type===S.filter);
   return seg+`<div class="seg">${[['all','전체'],['care','돌봄'],['farm','농가'],['urgent','긴급']].map(([k,l])=>`<button data-f="${k}" aria-selected="${S.filter===k}">${l}</button>`).join('')}</div>`
-  +(fl.length?fl.map(r=>rq(r)).join(''):`<div class="card" style="text-align:center;color:var(--g)">지금은 이 종류의 요청이 없어요.</div>`)}
+  +(fl.length?fl.map(r=>rq(r)).join(''):`<div class="card" style="text-align:center;color:var(--g)">지금은 이 종류의 손주콜이 없어요.</div>`)}
  if(S.tab==='trip'){const pl=(i,n,d,k)=>`<div class="li"><i data-lucide="${i}" class="ic"></i><div><b>${n}</b><br><small>${d}</small></div><span>${k}</span></div>`;
   return seg+`<h2>일하고,<br><em>들렀다 가요</em></h2><small>활동 장소 근처의 가 볼 곳이에요. 포인트를 쓸 수 있는 곳은 P로 표시했어요.</small>
   <div class="card gr"><h3><i data-lucide="route" class="ic" style="color:var(--gr)"></i>추천 손주 여행 · 무안 1박 2일</h3>
@@ -209,12 +209,12 @@ sonju:()=>{const d=new Date(),days=['일','월','화','수','목','금','토'];
  return seg+`<h2><em>${d.getDate()}</em>일 오늘</h2><small>${d.getMonth()+1}월 ${days[d.getDay()]}요일 · 오늘도 반나절만 나눠요</small>
  <div class="wk">${wk}</div>
  <div class="card gr prog"><div class="ring" style="background:conic-gradient(var(--gr) ${Math.min(100,S.done.length/3*100)}%,var(--gr3) 0)"><span>${S.done.length}/3</span></div>
-  <div><b>이번 주 활동</b><br><small>${S.done.length?'잘하고 있어요':'요청을 하나 수락해 보세요'}</small></div><div class="pt"><b>${S.pts.toLocaleString()}P</b><small>내 포인트</small></div></div>
+  <div><b>이번 주 활동</b><br><small>${S.done.length?'잘하고 있어요':'손주콜을 하나 받아 보세요'}</small></div><div class="pt"><b>${S.pts.toLocaleString()}P</b><small>내 포인트</small></div></div>
  <div class="card" style="border-color:#f5c2c4"><h3 style="color:var(--red)"><i data-lucide="cloud-lightning" class="ic"></i>날씨 긴급 출동</h3>
   내일 광주·전남 폭염 특보가 예보됐어요. 혼자 사시는 어르신 <b>12분</b>의 안부 확인이 필요해요.
-  <button class="pill k w" style="margin-top:12px" data-go="urgent">긴급 요청 보기</button></div>
+  <button class="pill k w" style="margin-top:12px" data-go="urgent">긴급 손주콜 보기</button></div>
  <h3 style="margin:20px 0 0">내 일정 ${mine.length}</h3>
- ${mine.length?mine.map(r=>rq(r,1)).join(''):`<div class="card" style="text-align:center;color:var(--g)">수락한 일이 아직 없어요.<br><button class="pill o" style="margin-top:10px" data-go="all">근처 요청 보기</button></div>`}
+ ${mine.length?mine.map(r=>rq(r,1)).join(''):`<div class="card" style="text-align:center;color:var(--g)">수락한 일이 아직 없어요.<br><button class="pill o" style="margin-top:10px" data-go="all">근처 손주콜 보기</button></div>`}
  <div class="card"><h3><i data-lucide="heart" class="ic" style="color:var(--gr)"></i>내 단골 어르신</h3>
   <div class="pal"><span class="av">박</span><div><b>박순자 어르신</b><br><small>바둑 좋아하심 · 주 1회 안부 통화</small></div></div>
   <button class="pill w" style="margin-top:12px" data-call="1"><i data-lucide="phone" class="ic"></i>안심번호로 통화하기</button></div>`},
@@ -253,7 +253,7 @@ const draw=()=>{document.querySelectorAll('.tabbar button').forEach(b=>b.setAttr
  $('ttl').textContent=TTL[S.role];$('view').innerHTML=V[S.role]();icons();save()};
 
 document.querySelector('.tabbar').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.role=b.dataset.r;draw();scrollTo(0,0)}});
-$('bell').addEventListener('click',()=>sheet(`<h4>알림</h4><div class="li"><i data-lucide="cloud-lightning" class="ic"></i>내일 폭염 특보, 긴급 안부 확인 요청이 열렸어요</div><div class="li"><i data-lucide="heart" class="ic"></i>박순자 어르신이 "또 만나고 싶다"를 눌렀어요</div><button class="pill o w" style="margin-top:14px" data-x="1">닫기</button>`));
+$('bell').addEventListener('click',()=>sheet(`<h4>알림</h4><div class="li"><i data-lucide="cloud-lightning" class="ic"></i>내일 폭염 특보, 긴급 손주콜이 열렸어요</div><div class="li"><i data-lucide="heart" class="ic"></i>박순자 어르신이 "또 만나고 싶다"를 눌렀어요</div><button class="pill o w" style="margin-top:14px" data-x="1">닫기</button>`));
 $('view').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.tab){S.tab=d.tab;draw()}
  else if(d.f){S.filter=d.f;draw()}
