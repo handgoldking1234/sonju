@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>남도 손주 - 청년이 마을의 손주가 됩니다</title>
+<meta name="description" content="청년이 어르신을 돕고 농가 일손을 거들면, 보상이 지역화폐·마을 여행·정착 혜택으로 돌아오는 세대연결 플랫폼. 체험용 시제품입니다.">
+<link rel="canonical" href="https://sonju.iux.kr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="남도 손주">
+<meta property="og:description" content="청년이 마을의 손주가 되어 어르신과 농가를 돕는 세대연결 플랫폼 (체험용 시제품)">
+<meta property="og:url" content="https://sonju.iux.kr/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 손주가 건네는 말처럼 다정하고 또렷하게, 어르신 화면은 크게
+   IDEA: 스포티파이식 굵은 제목과 알약 버튼을 흰 바탕·초록으로 옮긴 생활 앱
+   PICTURE: 앱 자체 — 역할별 첫 화면(큰 버튼, 요청 카드, 포인트 지갑, 현황판)
+   COLOUR and TYPE: 흰 바탕 #fff, 먹색 #191919, 초록 #17935a와 연초록 #e7f5ed / Noto Sans KR
+   LAYOUT: 상단 제목줄 → 본문 카드 → 하단 역할 탭, 상세는 바텀시트 */
+:root{color-scheme:light;--bg:#fff;--page:#f5f6f7;--ink:#191919;--g:#6b7177;--g2:#a8adb3;--line:#e8eaed;--gr:#17935a;--gr2:#e7f5ed;--gr3:#bfe5cf;--red:#e5484d;--am:#f59f0a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--gr);outline-offset:2px;border-radius:8px}
+.app{max-width:460px;margin:0 auto;min-height:100vh;background:var(--page);padding-bottom:84px}
+.ic{width:22px;height:22px;stroke-width:2;flex:none}
+small,.mute{color:var(--g);font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<style>
+.hd{display:flex;align-items:center;gap:6px;background:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
+.hd h1{font-size:20px;font-weight:900;margin:0;letter-spacing:-.02em;display:flex;align-items:center;gap:6px}
+.hd .dot{width:26px;height:26px;border-radius:50%;background:var(--gr);display:grid;place-items:center;color:#fff}
+.hd .dot .ic{width:15px;height:15px}
+.hd .r{margin-left:auto;display:flex}
+.ib{width:44px;height:44px;display:grid;place-items:center;position:relative}
+.ib i.n{position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.sample{font-size:12px;color:var(--g);text-align:center;padding:6px 16px;margin:0;background:#fff}
+main{padding:0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.card.gr{background:var(--gr2);border-color:var(--gr3)}
+h2{font-size:26px;font-weight:900;line-height:1.2;margin:18px 0 2px;letter-spacing:-.02em;text-wrap:balance}
+h2 em{font-style:normal;color:var(--gr)}
+h3{font-size:16px;font-weight:700;margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:500px;font-weight:700;font-size:15px;background:var(--gr);color:#fff}
+.pill.k{background:var(--ink)}.pill.o{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.pill.w{width:100%}.pill:disabled{background:var(--line);color:var(--g2)}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;background:var(--gr2);color:var(--gr)}
+.tag.u{background:#fdecec;color:var(--red)}.tag.f{background:#fff4dd;color:#9a6200}
+</style>
+<header class="hd">
+  <h1><span class="dot"><i data-lucide="hand-heart" class="ic"></i></span><span id="ttl">남도 손주</span></h1>
+  <div class="r"><button class="ib" id="bell" aria-label="알림"><i data-lucide="bell" class="ic"></i><i class="n"></i></button></div>
+</header>
+<p class="sample">체험용 화면이에요. 이름·금액·숫자는 모두 예시입니다.</p>
+<main id="view"></main>
+
+<style>
+/* 어르신 */
+.big{display:flex;align-items:center;gap:16px;width:100%;background:#fff;border:2px solid var(--line);border-radius:20px;padding:20px;margin-top:12px;text-align:left;font-size:22px;font-weight:700;min-height:92px}
+.big .bx{width:56px;height:56px;border-radius:16px;background:var(--gr2);color:var(--gr);display:grid;place-items:center;flex:none}
+.big .bx .ic{width:30px;height:30px}
+.big:active{border-color:var(--gr)}
+.call{background:var(--gr);color:#fff;border-color:var(--gr);justify-content:center}
+.call .bx{background:rgba(255,255,255,.2);color:#fff}
+.pal{display:flex;gap:12px;align-items:center}
+.av{width:52px;height:52px;border-radius:50%;background:var(--gr);color:#fff;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.temp{margin-left:auto;text-align:right;font-weight:900;color:var(--gr);font-size:18px}
+/* 손주 */
+.seg{display:flex;gap:6px;margin-top:12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.seg button{flex:none}
+.seg button{min-height:38px;padding:0 16px;border-radius:500px;background:#fff;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--g)}
+.seg button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs{display:flex;gap:4px;margin:0 -16px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.seg::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:46px;padding:0 12px;font-size:16px;font-weight:700;color:var(--g2);border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--gr)}
+.seg button{min-height:34px;padding:0 14px;font-size:13px}
+.seg button[aria-selected=true]{background:var(--gr2);border-color:var(--gr);color:var(--gr)}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px;text-align:center}
+.wk div{padding:8px 0;border-radius:12px;font-weight:700}
+.wk small{display:block;font-size:12px}
+.wk .on{background:var(--gr);color:#fff}.wk .on small{color:#fff}
+.prog{display:flex;align-items:center;gap:14px}
+.ring{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;color:var(--gr);flex:none}
+.ring span{width:46px;height:46px;border-radius:50%;background:var(--gr2);display:grid;place-items:center}
+.prog .pt{margin-left:auto;text-align:right}.prog .pt b{font-size:22px;font-weight:900;display:block;line-height:1.1}
+.rq{display:flex;gap:12px;align-items:flex-start}
+.rq .bx{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--gr2);color:var(--gr)}
+.rq .bx.u{background:#fdecec;color:var(--red)}.rq .bx.f{background:#fff4dd;color:#9a6200}
+.rq b{display:block;font-size:16px;line-height:1.35}
+.rq .m{font-size:13px;color:var(--g);display:flex;flex-direction:column;gap:1px;margin-top:3px}
+.rq .m span{display:flex;align-items:center;gap:4px}.rq .m .ic{width:14px;height:14px}
+.rqf{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.rqf .p{font-weight:900;color:var(--gr)}.rqf .pill{margin-left:auto;min-height:40px}
+.wal{background:var(--gr);color:#fff;border-radius:20px;padding:22px;margin-top:12px}
+.wal b{font-size:40px;font-weight:900;line-height:1.1;display:block}.wal small{color:#d5f0e1}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;background:var(--gr);border-radius:5px}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}.li .ic{color:var(--gr)}.li span{margin-left:auto;font-weight:700;white-space:nowrap}
+/* 농가·기관 */
+.step{display:flex;align-items:center;gap:14px;justify-content:center;margin:14px 0}
+.step button{width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:24px;font-weight:700}
+.step b{font-size:34px;font-weight:900;min-width:2.4em;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.kpi b{font-size:28px;font-weight:900;display:block;line-height:1.15}.kpi .ic{color:var(--gr);margin-bottom:6px}
+.sig{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.sig:first-of-type{border-top:0}.sig i.d{width:10px;height:10px;border-radius:50%;margin-top:7px;flex:none}
+.hb{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin-top:8px}
+.hb .bar{margin:0}.hb span:last-child{text-align:right;font-weight:700}
+</style>
+
+<style>
+.tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:10}
+.tabbar .in{max-width:460px;margin:0 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.tabbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;min-height:60px;font-size:11px;font-weight:500;color:var(--g2)}
+.tabbar button[aria-selected=true]{color:var(--gr);font-weight:700}
+.dim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20;display:none}.dim.on{display:block}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:#fff;border-radius:20px 20px 0 0;max-width:460px;margin:0 auto;padding:10px 20px 24px;transform:translateY(105%);transition:transform .25s ease;max-height:88vh;overflow:auto}
+.sheet.on{transform:none}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--line);margin:2px auto 16px}
+.sheet h4{font-size:21px;font-weight:900;margin:0 0 6px;line-height:1.3}
+.sheet p{margin:0 0 12px;color:#41464b}
+.opt{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-top:8px;font-weight:700;text-align:left}
+.opt[aria-pressed=true]{border-color:var(--gr);background:var(--gr2);color:var(--gr)}
+@keyframes spin{to{transform:rotate(360deg)}}.spin{animation:spin 1s linear infinite;color:var(--gr);width:36px;height:36px;display:block;margin:10px auto}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:500px;padding:10px 18px;font-size:14px;font-weight:700;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+</style>
+<nav class="tabbar" role="tablist" aria-label="역할 전환"><div class="in">
+  <button role="tab" data-r="elder"><i data-lucide="armchair" class="ic"></i>어르신</button>
+  <button role="tab" data-r="sonju"><i data-lucide="hand-heart" class="ic"></i>손주</button>
+  <button role="tab" data-r="farm"><i data-lucide="sprout" class="ic"></i>농가</button>
+  <button role="tab" data-r="org"><i data-lucide="building-2" class="ic"></i>기관</button>
+</div></nav>
+<div class="dim" id="dim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sb"></div></div>
+<div class="toast" id="toast" role="status"></div>
+</div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const icons=()=>{try{lucide.createIcons()}catch(e){}};
+const REQ=[
+ {id:'r2',type:'urgent',title:'폭염 안부 확인 통화',who:'혼자 사시는 어르신 3분',where:'전화 · 한 분당 10분',when:'내일 오전 중',pt:450},
+ {id:'r1',type:'care',title:'병원 예약 도와드리기',who:'박순자 어르신 (78)',where:'광주 북구 용봉동 · 0.8km',when:'내일 오후 2시 · 40분',pt:300},
+ {id:'r5',type:'urgent',title:'태풍 전 비닐하우스 보강',who:'최말순 농가',where:'나주시 · 카풀 가능',when:'모레 오전 6~10시',pt:600,pay:'일당 70,000원'},
+ {id:'r3',type:'farm',title:'양파 수확 반나절',who:'김영수 농가',where:'무안군 현경면 · 카풀 가능',when:'토요일 새벽 5~9시',pt:500,pay:'일당 60,000원'},
+ {id:'r4',type:'care',title:'키오스크·은행 앱 알려드리기',who:'이정례 어르신 (81)',where:'광주 북구 오치동 · 1.4km',when:'금요일 오전 10시 · 1시간',pt:400}];
+const TY={care:['돌봄','heart-handshake',''],farm:['농가 일손','sprout','f'],urgent:['날씨 긴급','cloud-lightning','u']};
+const S={role:'sonju',tab:'today',filter:'all',acc:[],done:[],pts:2350,farmN:3,farmReq:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem('sonju1')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('sonju1',JSON.stringify(S))}catch(e){}};
+const toast=t=>{const el=$('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)};
+let last=null;
+const sheet=h=>{$('sb').innerHTML=h;icons();last=document.activeElement;$('sheet').classList.add('on');$('dim').classList.add('on');setTimeout(()=>{const f=$('sheet').querySelector('button');f&&f.focus()},60)};
+const close=()=>{$('sheet').classList.remove('on');$('dim').classList.remove('on');last&&last.focus&&last.focus()};
+$('dim').addEventListener('click',close);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+const rq=(r,mine)=>{const t=TY[r.type];return `<div class="card"><div class="rq"><span class="bx ${t[2]}"><i data-lucide="${t[1]}" class="ic"></i></span><div>
+ <span class="tag ${t[2]}">${t[0]}</span><b>${r.title}</b>
+ <div class="m"><span><i data-lucide="user-round" class="ic"></i>${r.who}</span><span><i data-lucide="map-pin" class="ic"></i>${r.where}</span><span><i data-lucide="clock" class="ic"></i>${r.when}</span></div></div></div>
+ <div class="rqf"><span class="p">+${r.pt}P</span>${r.pay?`<small>${r.pay}</small>`:''}
+ ${mine?`<button class="pill k" data-done="${r.id}"><i data-lucide="check" class="ic"></i>완료하기</button>`:`<button class="pill" data-acc="${r.id}">수락</button>`}</div></div>`};
+
+const V={
+elder:()=>`<h2>순자 어르신,<br><em>무엇을 도와드릴까요?</em></h2>
+ <button class="big" data-ask="병원 예약"><span class="bx"><i data-lucide="stethoscope" class="ic"></i></span>병원 예약 도와줘</button>
+ <button class="big" data-ask="휴대폰 사용"><span class="bx"><i data-lucide="smartphone" class="ic"></i></span>휴대폰 좀 봐줘</button>
+ <button class="big" data-ask="말벗"><span class="bx"><i data-lucide="message-circle-heart" class="ic"></i></span>그냥 이야기하고 싶어</button>
+ <button class="big call" data-ask="전화"><span class="bx"><i data-lucide="phone" class="ic"></i></span>전화로 부르기</button>
+ <div class="card"><h3><i data-lucide="heart" class="ic" style="color:var(--gr)"></i>내 단골 손주</h3>
+  <div class="pal"><span class="av">하</span><div><b style="font-size:18px">김하늘</b><br><small>간호학과 3학년 · 8번 만났어요</small></div><div class="temp">38.2℃<br><small>손주 온도</small></div></div>
+  <p style="margin:12px 0 0;font-size:17px">다음 통화는 <b>수요일 저녁 7시</b>예요.</p></div>`,
+
+sonju:()=>{const d=new Date(),days=['일','월','화','수','목','금','토'];
+ const wk=[...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()-d.getDay()+i);return `<div class="${i===d.getDay()?'on':''}"><small>${days[i]}</small>${x.getDate()}</div>`}).join('');
+ const mine=REQ.filter(r=>S.acc.includes(r.id)&&!S.done.includes(r.id)),openR=REQ.filter(r=>!S.acc.includes(r.id));
+ const seg=`<div class="tabs" role="tablist">${[['today','오늘'],['req','요청 '+openR.length],['trip','여행'],['wallet','지갑']].map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${S.tab===k}">${l}</button>`).join('')}</div>`;
+ if(S.tab==='req'){const fl=openR.filter(r=>S.filter==='all'||r.type===S.filter);
+  return seg+`<div class="seg">${[['all','전체'],['care','돌봄'],['farm','농가'],['urgent','긴급']].map(([k,l])=>`<button data-f="${k}" aria-selected="${S.filter===k}">${l}</button>`).join('')}</div>`
+  +(fl.length?fl.map(r=>rq(r)).join(''):`<div class="card" style="text-align:center;color:var(--g)">지금은 이 종류의 요청이 없어요.</div>`)}
+ if(S.tab==='trip'){const pl=(i,n,d,k)=>`<div class="li"><i data-lucide="${i}" class="ic"></i><div><b>${n}</b><br><small>${d}</small></div><span>${k}</span></div>`;
+  return seg+`<h2>일하고,<br><em>들렀다 가요</em></h2><small>활동 장소 근처의 가 볼 곳이에요. 포인트를 쓸 수 있는 곳은 P로 표시했어요.</small>
+  <div class="card gr"><h3><i data-lucide="route" class="ic" style="color:var(--gr)"></i>추천 손주 여행 · 무안 1박 2일</h3>
+   <div class="li"><i data-lucide="sprout" class="ic"></i><div><b>토 05:00 양파 수확 반나절</b><br><small>김영수 농가 · 일당과 500P</small></div></div>
+   <div class="li"><i data-lucide="utensils" class="ic"></i><div><b>토 12:00 무안 낙지골목 점심</b><br><small>포인트 사용 가능</small></div></div>
+   <div class="li"><i data-lucide="waves" class="ic"></i><div><b>토 15:00 톱머리해수욕장 산책</b><br><small>농가에서 차로 20분</small></div></div>
+   <div class="li"><i data-lucide="bed" class="ic"></i><div><b>토 저녁 빈집 스테이 1박</b><br><small>3,000P 또는 정가의 절반</small></div></div>
+   <div class="li"><i data-lucide="heart-handshake" class="ic"></i><div><b>일 10:00 마을 어르신 안부 방문</b><br><small>2인 1조 · 300P</small></div></div>
+   <button class="pill w" style="margin-top:10px" data-trip="1">이 코스로 신청하기</button></div>
+  <div class="card"><h3>무안 활동지 근처</h3>${pl('flower-2','회산백련지','연꽃 방죽 산책길','차 15분')}${pl('utensils','무안 낙지골목','세발낙지·낙지비빔밥','P 사용')}${pl('waves','톱머리해수욕장','서해 노을 명소','차 20분')}</div>
+  <div class="card"><h3>광주 활동지 근처</h3>${pl('landmark','국립아시아문화전당','전시·공연','버스 20분')}${pl('footprints','양림동 역사문화마을','근대 골목 산책·카페','P 사용')}${pl('mountain','무등산','서석대·입석대 산행','버스 40분')}</div>`}
+ if(S.tab==='wallet'){const goal=5000,p=Math.min(100,Math.round(S.pts/goal*100));
+  return seg+`<div class="wal"><small>손주 포인트</small><b>${S.pts.toLocaleString()}P</b><small>동네 가게에서 1P = 1원으로 써요</small></div>
+  <div class="card"><h3><i data-lucide="house" class="ic" style="color:var(--gr)"></i>청년 정착 혜택 가점</h3><div class="bar"><i style="width:${p}%"></i></div><small>${goal.toLocaleString()}P까지 ${Math.max(0,goal-S.pts).toLocaleString()}P 남았어요 · 주거지원 신청 때 가점</small></div>
+  <div class="card"><h3>포인트 쓸 수 있는 곳</h3>
+   <div class="li"><i data-lucide="utensils" class="ic"></i>용봉동 할매국밥<span>0.3km</span></div>
+   <div class="li"><i data-lucide="coffee" class="ic"></i>카페 오월<span>0.5km</span></div>
+   <div class="li"><i data-lucide="store" class="ic"></i>말바우시장 전 점포<span>1.2km</span></div>
+   <div class="li"><i data-lucide="bed" class="ic"></i>무안 빈집 스테이 1박<span>3,000P</span></div></div>`}
+ return seg+`<h2><em>${d.getDate()}</em>일 오늘</h2><small>${d.getMonth()+1}월 ${days[d.getDay()]}요일 · 오늘도 반나절만 나눠요</small>
+ <div class="wk">${wk}</div>
+ <div class="card gr prog"><div class="ring" style="background:conic-gradient(var(--gr) ${Math.min(100,S.done.length/3*100)}%,var(--gr3) 0)"><span>${S.done.length}/3</span></div>
+  <div><b>이번 주 활동</b><br><small>${S.done.length?'잘하고 있어요':'요청을 하나 수락해 보세요'}</small></div><div class="pt"><b>${S.pts.toLocaleString()}P</b><small>내 포인트</small></div></div>
+ <div class="card" style="border-color:#f5c2c4"><h3 style="color:var(--red)"><i data-lucide="cloud-lightning" class="ic"></i>날씨 긴급 출동</h3>
+  내일 광주·전남 폭염 특보가 예보됐어요. 혼자 사시는 어르신 <b>12분</b>의 안부 확인이 필요해요.
+  <button class="pill k w" style="margin-top:12px" data-go="urgent">긴급 요청 보기</button></div>
+ <h3 style="margin:20px 0 0">내 일정 ${mine.length}</h3>
+ ${mine.length?mine.map(r=>rq(r,1)).join(''):`<div class="card" style="text-align:center;color:var(--g)">수락한 일이 아직 없어요.<br><button class="pill o" style="margin-top:10px" data-go="all">근처 요청 보기</button></div>`}
+ <div class="card"><h3><i data-lucide="heart" class="ic" style="color:var(--gr)"></i>내 단골 어르신</h3>
+  <div class="pal"><span class="av">박</span><div><b>박순자 어르신</b><br><small>바둑 좋아하심 · 주 1회 안부 통화</small></div></div>
+  <button class="pill w" style="margin-top:12px" data-call="1"><i data-lucide="phone" class="ic"></i>안심번호로 통화하기</button></div>`},
+
+farm:()=>`<h2>김영수 농가님,<br><em>모레 태풍</em>이 와요</h2>
+ <div class="card gr"><h3><i data-lucide="bot" class="ic" style="color:var(--gr)"></i>AI가 먼저 여쭤봐요</h3>
+  모레 오후 전남 서부에 태풍 예보가 있어요. 양파 수확이 남아 있다면 <b>내일 새벽</b> 일손을 보내드릴까요?
+  <div class="step"><button data-n="-1" aria-label="줄이기">−</button><b>${S.farmN}명</b><button data-n="1" aria-label="늘리기">+</button></div>
+  <button class="pill w" data-farm="1" ${S.farmReq?'disabled':''}>${S.farmReq?'요청했어요':'내일 새벽 5~9시 일손 요청'}</button>
+  <p class="mute" style="margin:10px 0 0;text-align:center">전화로 "네, ${S.farmN}명"이라고 답하셔도 돼요.</p></div>
+ ${S.farmReq?`<div class="card"><h3><i data-lucide="users" class="ic" style="color:var(--gr)"></i>모집 현황</h3><div class="bar"><i style="width:${Math.round(Math.min(2,S.farmN)/S.farmN*100)}%"></i></div><small>손주 ${Math.min(2,S.farmN)}/${S.farmN}명 수락 · 반경 30km 안 48명에게 알림을 보냈어요</small></div>`:''}
+ <div class="card"><h3>이번 일손 비용 (예시)</h3>
+  <div class="li"><i data-lucide="banknote" class="ic"></i>일당 (농가 부담)<span>${(S.farmN*60000).toLocaleString()}원</span></div>
+  <div class="li"><i data-lucide="bus" class="ic"></i>교통비·상해보험<span>지자체 지원</span></div></div>
+ <div class="card"><h3><i data-lucide="sun" class="ic" style="color:var(--am)"></i>폭염 안전 배정</h3><small>체감온도가 높은 날은 새벽 5~9시에만 배정하고, 한낮에는 일손을 보내지 않아요.</small></div>`,
+
+org:()=>`<h2>광주 북구<br><em>이번 달 현황</em></h2>
+ <div class="grid">
+  <div class="kpi"><i data-lucide="armchair" class="ic"></i><b>30</b><small>도움받은 어르신</small></div>
+  <div class="kpi"><i data-lucide="hand-heart" class="ic"></i><b>15</b><small>활동한 손주</small></div>
+  <div class="kpi"><i data-lucide="phone-call" class="ic"></i><b>112</b><small>안부 통화</small></div>
+  <div class="kpi"><i data-lucide="repeat" class="ic"></i><b>64%</b><small>단골 재방문율</small></div></div>
+ <div class="card"><h3><i data-lucide="triangle-alert" class="ic" style="color:var(--red)"></i>살펴볼 어르신</h3>
+  <div class="sig"><i class="d" style="background:var(--red)"></i><div><b>정○○ 어르신 (83)</b><br><small>2주 연속 전화를 받지 않으셨어요 · 방문 확인 필요</small></div></div>
+  <div class="sig"><i class="d" style="background:var(--am)"></i><div><b>박○○ 어르신 (78)</b><br><small>손주 메모: "기운 없어 보임", 식사를 거르신다고 함</small></div></div>
+  <div class="sig"><i class="d" style="background:var(--gr)"></i><div><b>이○○ 어르신 (81)</b><br><small>병원 예약을 혼자 해내셨어요</small></div></div></div>
+ <div class="card"><h3>활동 종류별 건수</h3>
+  <div class="hb"><span>돌봄 방문</span><div class="bar"><i style="width:52%"></i></div><span>58</span></div>
+  <div class="hb"><span>안부 통화</span><div class="bar"><i style="width:100%"></i></div><span>112</span></div>
+  <div class="hb"><span>농가 일손</span><div class="bar"><i style="width:19%"></i></div><span>21</span></div>
+  <div class="hb"><span>긴급 출동</span><div class="bar"><i style="width:8%"></i></div><span>9</span></div>
+  <p class="mute" style="margin:10px 0 0">지급된 포인트 86만P 가운데 71%가 구 안의 가게에서 쓰였어요.</p></div>`
+};
+const TTL={elder:'남도 손주',sonju:'남도 손주',farm:'남도 손주 · 농가',org:'남도 손주 · 기관'};
+const draw=()=>{document.querySelectorAll('.tabbar button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r===S.role));
+ $('ttl').textContent=TTL[S.role];$('view').innerHTML=V[S.role]();icons();save()};
+
+document.querySelector('.tabbar').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.role=b.dataset.r;draw();scrollTo(0,0)}});
+$('bell').addEventListener('click',()=>sheet(`<h4>알림</h4><div class="li"><i data-lucide="cloud-lightning" class="ic"></i>내일 폭염 특보, 긴급 안부 확인 요청이 열렸어요</div><div class="li"><i data-lucide="heart" class="ic"></i>박순자 어르신이 "또 만나고 싶다"를 눌렀어요</div><button class="pill o w" style="margin-top:14px" data-x="1">닫기</button>`));
+$('view').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.tab){S.tab=d.tab;draw()}
+ else if(d.f){S.filter=d.f;draw()}
+ else if(d.go){S.tab='req';S.filter=d.go;draw();scrollTo(0,0)}
+ else if(d.acc){S.acc.push(d.acc);S.tab='today';draw();toast('수락했어요. 내 일정에 담겼어요')}
+ else if(d.done){const r=REQ.find(x=>x.id===d.done);sheet(`<h4>${r.title}<br>어떠셨어요?</h4><p>한 가지만 골라 주세요. 가족과 복지사에게 전해져요.</p>
+  ${['잘 지내심','기운 없어 보임','도움 필요'].map(o=>`<button class="opt" data-o="1" aria-pressed="false">${o}</button>`).join('')}
+  <button class="opt" id="again" aria-pressed="false"><i data-lucide="heart" class="ic"></i>또 만나고 싶어요 (단골 신청)</button>
+  <button class="pill w" style="margin-top:16px" data-fin="${r.id}" disabled id="fin">완료하고 +${r.pt}P 받기</button>`)}
+ else if(d.call){sheet(`<h4>안심번호로 연결 중</h4><p>서로의 전화번호는 보이지 않아요. 통화 시간만 기록돼요.</p><i data-lucide="loader" class="ic spin"></i>`);
+  setTimeout(()=>{if(!$('sheet').classList.contains('on'))return;S.pts+=150;save();sheet(`<h4>통화 18분이 기록됐어요</h4><p>박순자 어르신과의 이번 주 안부 통화를 마쳤어요. <b style="color:var(--gr)">+150P</b></p><button class="pill w" data-x="1">확인</button>`);draw()},1400)}
+ else if(d.ask){sheet(`<h4 style="font-size:24px">손주를 찾고 있어요</h4><p style="font-size:18px">잠시만 기다려 주세요.</p><i data-lucide="loader" class="ic spin"></i>`);
+  setTimeout(()=>{if(!$('sheet').classList.contains('on'))return;sheet(`<h4 style="font-size:24px">김하늘 손주가<br>내일 오후 2시에 가요</h4><p style="font-size:18px">"${d.ask}" 도움을 요청하셨어요. 하루 전에 전화로 한 번 더 알려드릴게요.</p>
+   <div class="card gr pal" style="margin:0 0 16px"><span class="av">하</span><div><b style="font-size:18px">김하늘</b><br><small>간호학과 3학년 · 단골 손주</small></div><div class="temp">38.2℃</div></div>
+   <button class="pill w" style="min-height:56px;font-size:19px" data-x="1">알겠어요</button>`)},1300)}
+ else if(d.trip){toast('신청했어요. 농가와 스테이에 일정을 보냈어요')}
+ else if(d.n){S.farmN=Math.max(1,Math.min(10,S.farmN+ +d.n));draw()}
+ else if(d.farm){S.farmReq=true;draw();toast('근처 손주 48명에게 알림을 보냈어요')}
+});
+$('sb').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.x){close()}
+ else if(t.dataset.o){$('sb').querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b===t));$('fin').disabled=false}
+ else if(t.id==='again'){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')!=='true')}
+ else if(t.dataset.fin){const r=REQ.find(x=>x.id===t.dataset.fin);S.done.push(r.id);S.pts+=r.pt;close();draw();toast(`완료! +${r.pt}P 적립됐어요`)}
+});
+draw();
+}
+</script>
+</body>
+</html>
